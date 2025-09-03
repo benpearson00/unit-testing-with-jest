@@ -1,23 +1,28 @@
 import { Component, User } from './component';
 
-const mockData: User = { id: 'foo', name: 'bar', age: 40 };
-
 describe('Component', () => {
     let component: Component;
     beforeEach(() => {
         component = new Component();
-        component.setUser(mockData);
     });
 
+    const mockUser = (age: number): User => <User>{ age };
+
     it('should return age as undefined if no user', () => {
+        component.setUser(undefined);
         expect(component.age).toBeUndefined();
     });
 
     it('should correctly identify the user age', () => {
-        expect(component.age).toEqual(mockData.age);
+        const user = mockUser(50);
+        component.setUser(user);
+
+        expect(component.age).toEqual(user.age);
     });
 
     it('should increment the age of the user', () => {
+        const user = mockUser(40);
+        component.setUser(user);
         component.incrementAge();
         expect(component.age).toEqual(41);
     });
@@ -30,6 +35,9 @@ describe('Component', () => {
     });
 
     it('should decrement the age of the user', () => {
+        const user = mockUser(40);
+        component.setUser(user);
+
         component.decrementAge();
         expect(component.age).toEqual(39);
     });
@@ -39,5 +47,12 @@ describe('Component', () => {
             component.setUser(void 0);
             component.decrementAge();
         }).toThrow();
+    });
+
+    it('should return age', () => {
+        const user = mockUser(50);
+        component.setUser(user);
+
+        expect(component.age).toEqual(50);
     });
 });
