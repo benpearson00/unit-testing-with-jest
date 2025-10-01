@@ -1,5 +1,7 @@
 import { Engine } from './component';
 
+jest.spyOn(console, 'log').mockImplementation(() => null);
+
 describe('Engine', () => {
     let component: Engine;
 
@@ -7,7 +9,15 @@ describe('Engine', () => {
         component = new Engine();
     });
 
-    it('should exist', () => {
-        expect(component).toBeTruthy();
+    it('should start the engine', () => {
+        component.start();
+        expect(component.status).toEqual('started');
+    });
+
+    it('should stop the engine', () => {
+        component.start();
+        component.stop();
+
+        expect(component.status).toEqual('stopped');
     });
 });
